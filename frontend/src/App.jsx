@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
+import Readings from "./pages/Readings";
 import { Toaster } from "react-hot-toast";
 import { HeartPulse, Construction } from "lucide-react";
 import {
@@ -149,13 +150,13 @@ export default function App() {
           />
 
           <Route
-            path="/readings"
-            element={
-              <ProtectedRoute>
-                <ComingSoon title="Readings" />
-              </ProtectedRoute>
-            }
-          />
+  path="/readings"
+  element={
+    <ProtectedRoute>
+      <Readings />
+    </ProtectedRoute>
+  }
+/>
 
           <Route
             path="/reports"
