@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function StatCard({
   label,
@@ -8,6 +8,8 @@ export default function StatCard({
   color = "teal",
   index = 0,
 }) {
+  const reducedMotion = useReducedMotion();
+
   const colors = {
     teal: "bg-teal-50 text-teal-700",
     blue: "bg-blue-50 text-blue-600",
@@ -17,26 +19,30 @@ export default function StatCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.07 }}
-      className="surface-card p-5 hover:shadow-lg hover:shadow-slate-200/50"
+      transition={{
+        delay: reducedMotion ? 0 : index * 0.05,
+      }}
+      className="surface-card p-4 min-w-0 transition-shadow hover:shadow-md"
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-medium text-slate-500">
+        <p className="text-xs sm:text-sm font-medium text-slate-500">
           {label}
         </p>
 
-        <div className={`p-3 rounded-xl ${colors[color]}`}>
-          <Icon size={21} />
+        <div
+          className={`p-2.5 rounded-xl shrink-0 ${colors[color] || colors.teal}`}
+        >
+          <Icon size={19} />
         </div>
       </div>
 
-      <h3 className="text-3xl font-extrabold mt-5 tabular-nums">
+      <h3 className="text-2xl lg:text-3xl font-extrabold mt-2 tabular-nums">
         {value ?? "—"}
       </h3>
 
-      <p className="text-xs text-slate-400 mt-2">
+      <p className="text-xs text-slate-500 mt-1">
         {unit}
       </p>
     </motion.div>
