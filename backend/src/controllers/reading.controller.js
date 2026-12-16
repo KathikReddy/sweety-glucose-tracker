@@ -64,8 +64,8 @@ export const createReading = async (req, res, next) => {
 
 export const getReadings = async (req, res, next) => {
   try {
-    const page = req.query.page || 1;
-    const limit = req.query.limit || 20;
+    const page = Number(req.query.page || 1);
+const limit = Number(req.query.limit || 20);
     const offset = (page - 1) * limit;
 
     const params = [req.user.id];
