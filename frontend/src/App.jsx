@@ -1,20 +1,29 @@
+import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
 } from "react-router-dom";
-import Readings from "./pages/Readings";
+
 import { Toaster } from "react-hot-toast";
-import { HeartPulse, Construction } from "lucide-react";
+import {
+  HeartPulse,
+  Construction,
+} from "lucide-react";
+
 import {
   AuthProvider,
   useAuth,
 } from "./context/AuthContext";
+
 import AppLayout from "./components/layout/AppLayout";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
+
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Readings = lazy(() => import("./pages/Readings"));
+const Reports = lazy(() => import("./pages/Reports"));
 
 function LoadingScreen() {
   return (
@@ -40,9 +49,7 @@ function LoadingScreen() {
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return <LoadingScreen />;
-  }
+  if (loading) return <LoadingScreen />;
 
   return user ? (
     children
@@ -54,9 +61,7 @@ function ProtectedRoute({ children }) {
 function GuestRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return <LoadingScreen />;
-  }
+  if (loading) return <LoadingScreen />;
 
   return user ? (
     <Navigate to="/" replace />
@@ -121,66 +126,68 @@ export default function App() {
           }}
         />
 
-        <Routes>
-          <Route
-            path="/login"
-            element={
-              <GuestRoute>
-                <Login />
-              </GuestRoute>
-            }
-          />
+        <Suspense fallback={<LoadingScreen />}>
+          <Routes>
+            <Route
+              path="/login"
+              element={
+                <GuestRoute>
+                  <Login />
+                </GuestRoute>
+              }
+            />
 
-          <Route
-            path="/register"
-            element={
-              <GuestRoute>
-                <Register />
-              </GuestRoute>
-            }
-          />
+            <Route
+              path="/register"
+              element={
+                <GuestRoute>
+                  <Register />
+                </GuestRoute>
+              }
+            />
 
-          <Route
-            path="/"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-  path="/readings"
-  element={
-    <ProtectedRoute>
-      <Readings />
-    </ProtectedRoute>
-  }
-/>
+            <Route
+              path="/readings"
+              element={
+                <ProtectedRoute>
+                  <Readings />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-            path="/reports"
-            element={
-              <ProtectedRoute>
-                <ComingSoon title="Reports" />
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/reports"
+              element={
+                <ProtectedRoute>
+                  <Reports />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                <ComingSoon title="My profile" />
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ComingSoon title="My profile" />
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-            path="*"
-            element={<Navigate to="/" replace />}
-          />
-        </Routes>
+            <Route
+              path="*"
+              element={<Navigate to="/" replace />}
+            />
+          </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );
