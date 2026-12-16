@@ -5,24 +5,32 @@ import {
   Navigate,
 } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-import { HeartPulse } from "lucide-react";
+import { HeartPulse, Construction } from "lucide-react";
 import {
   AuthProvider,
   useAuth,
 } from "./context/AuthContext";
+import AppLayout from "./components/layout/AppLayout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 
 function LoadingScreen() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-      <HeartPulse
-        size={45}
-        className="text-teal-700 animate-pulse"
-      />
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#f5f8f7]">
+      <div className="bg-teal-50 p-5 rounded-3xl">
+        <HeartPulse
+          size={45}
+          className="text-teal-700 animate-pulse"
+        />
+      </div>
+
+      <h2 className="text-2xl font-extrabold text-teal-800">
+        sweety.
+      </h2>
+
       <p className="text-sm text-slate-500">
-        Loading Sweety...
+        Loading your personal workspace...
       </p>
     </div>
   );
@@ -31,21 +39,52 @@ function LoadingScreen() {
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) return <LoadingScreen />;
+  if (loading) {
+    return <LoadingScreen />;
+  }
 
-  return user
-    ? children
-    : <Navigate to="/login" replace />;
+  return user ? (
+    children
+  ) : (
+    <Navigate to="/login" replace />
+  );
 }
 
 function GuestRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) return <LoadingScreen />;
+  if (loading) {
+    return <LoadingScreen />;
+  }
 
-  return user
-    ? <Navigate to="/" replace />
-    : children;
+  return user ? (
+    <Navigate to="/" replace />
+  ) : (
+    children
+  );
+}
+
+function ComingSoon({ title }) {
+  return (
+    <AppLayout title={title}>
+      <div className="surface-card p-12 text-center">
+        <div className="w-20 h-20 mx-auto bg-teal-50 rounded-3xl flex items-center justify-center mb-6">
+          <Construction
+            size={36}
+            className="text-teal-700"
+          />
+        </div>
+
+        <h1 className="text-2xl font-extrabold">
+          {title}
+        </h1>
+
+        <p className="text-slate-500 mt-3">
+          This page is being prepared.
+        </p>
+      </div>
+    </AppLayout>
+  );
 }
 
 export default function App() {
@@ -57,9 +96,26 @@ export default function App() {
           toastOptions={{
             duration: 3500,
             style: {
-              borderRadius: "12px",
+              borderRadius: "14px",
               padding: "14px 18px",
               fontSize: "14px",
+              fontWeight: 500,
+              background: "#ffffff",
+              color: "#172b2b",
+              border: "1px solid #e1eae6",
+              boxShadow: "0 8px 30px #0000000d",
+            },
+            success: {
+              iconTheme: {
+                primary: "#087f70",
+                secondary: "#ffffff",
+              },
+            },
+            error: {
+              iconTheme: {
+                primary: "#dc2626",
+                secondary: "#ffffff",
+              },
             },
           }}
         />
@@ -88,6 +144,33 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/readings"
+            element={
+              <ProtectedRoute>
+                <ComingSoon title="Readings" />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/reports"
+            element={
+              <ProtectedRoute>
+                <ComingSoon title="Reports" />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ComingSoon title="My profile" />
               </ProtectedRoute>
             }
           />
