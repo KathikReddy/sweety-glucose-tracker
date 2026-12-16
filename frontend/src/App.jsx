@@ -5,25 +5,19 @@ import {
   Route,
   Navigate,
 } from "react-router-dom";
-
 import { Toaster } from "react-hot-toast";
-import {
-  HeartPulse,
-  Construction,
-} from "lucide-react";
-
+import { HeartPulse } from "lucide-react";
 import {
   AuthProvider,
   useAuth,
 } from "./context/AuthContext";
-
-import AppLayout from "./components/layout/AppLayout";
 
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Readings = lazy(() => import("./pages/Readings"));
 const Reports = lazy(() => import("./pages/Reports"));
+const Profile = lazy(() => import("./pages/Profile"));
 
 function LoadingScreen() {
   return (
@@ -67,29 +61,6 @@ function GuestRoute({ children }) {
     <Navigate to="/" replace />
   ) : (
     children
-  );
-}
-
-function ComingSoon({ title }) {
-  return (
-    <AppLayout title={title}>
-      <div className="surface-card p-12 text-center">
-        <div className="w-20 h-20 mx-auto bg-teal-50 rounded-3xl flex items-center justify-center mb-6">
-          <Construction
-            size={36}
-            className="text-teal-700"
-          />
-        </div>
-
-        <h1 className="text-2xl font-extrabold">
-          {title}
-        </h1>
-
-        <p className="text-slate-500 mt-3">
-          This page is being prepared.
-        </p>
-      </div>
-    </AppLayout>
   );
 }
 
@@ -177,7 +148,7 @@ export default function App() {
               path="/profile"
               element={
                 <ProtectedRoute>
-                  <ComingSoon title="My profile" />
+                  <Profile />
                 </ProtectedRoute>
               }
             />
