@@ -136,7 +136,7 @@ export default function Dashboard() {
           </p>
 
           <h1 className="text-2xl lg:text-3xl font-extrabold">
-            {greeting()}, {user?.name?.split(" ")[0]}.
+            {greeting}, {user?.name?.split(" ")[0]}.
           </h1>
 
           <p className="text-sm text-slate-500 mt-1.5">
